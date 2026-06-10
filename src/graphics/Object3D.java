@@ -1,0 +1,56 @@
+package graphics;
+
+import math.Matrix;
+
+import java.util.IdentityHashMap;
+import java.util.List;
+
+public class Object3D {
+
+    private List<Face> faces;
+
+    public Object3D(List<Face> faces){
+        this.faces = faces;
+    }
+
+    public void transform(Matrix translation, Matrix rotation, Matrix scale){
+        IdentityHashMap<Point, Boolean> seen = new IdentityHashMap<>();
+        for (Face face : this.faces) {
+            for (Vertex v : face.getVertices()) {
+                for (Point p : new Point[]{v.getFrom(), v.getTo()}) {
+                    if (!seen.containsKey(p)) {
+                        seen.put(p, Boolean.TRUE);
+                        p.transform(translation, rotation, scale);
+                    }
+                }
+            }
+        }
+    }
+
+    public double[] getCenter(){
+        IdentityHashMap<Point, Boolean> seen = new IdentityHashMap<>();
+        double sx = 0, sy = 0, sz = 0;
+        for(Face face : this.faces){
+            for(Vertex v : face.getVertices()){
+                for(Point p : new Point[]{v.getFrom(), v.getTo()}){
+                    if(!seen.containsKey(p)){
+                        seen.put(p, Boolean.TRUE);
+                        sx += p.x; sy += p.y; sz += p.z;
+                    }
+                }
+            }
+        }
+        int n = seen.size();
+        return new double[]{sx / n, sy / n, sz / n};
+    }
+
+    public List<Face> getFaces(){
+        return this.faces;
+    }
+
+    public void print(){
+        for(Face f : this.faces){
+            f.print();
+        }
+    }
+}
