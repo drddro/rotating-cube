@@ -48,4 +48,30 @@ public class Matrix {
         }
         return output;
     }
+
+    public Matrix transpose(){
+        double[][] transposed = new double[this.matrix[0].length][this.matrix.length];
+        for (int i = 0; i < this.matrix.length; i++) {
+            for (int j = 0; j < this.matrix[i].length; j++) {
+                transposed[j][i] = this.matrix[i][j];
+            }
+        }
+        return new Matrix(transposed);
+    }
+
+    public Matrix multiply(Matrix other){
+        int aRows = this.matrix.length;
+        int aCols = this.matrix[0].length;
+        int bCols = other.matrix[0].length;
+        if(aCols != other.matrix.length) throw new ArithmeticException("Matrix dimensions incompatible for multiplication");
+        double[][] result = new double[aRows][bCols];
+        for(int i = 0; i < aRows; i++){
+            for(int j = 0; j < bCols; j++){
+                for(int k = 0; k < aCols; k++){
+                    result[i][j] += this.matrix[i][k] * other.matrix[k][j];
+                }
+            }
+        }
+        return new Matrix(result);
+    }
 }
