@@ -1,6 +1,9 @@
 package graphics;
 
 import math.Matrix;
+import math.Quaternion;
+import math.factories.MatrixFactory;
+import math.factories.QuaternionFactory;
 
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -25,6 +28,30 @@ public class Object3D {
                 }
             }
         }
+    }
+
+    public Object3D scale(double x, double y, double z){
+        Matrix scale = MatrixFactory.scalingMatrix(x, y, z);
+        this.transform(null, null, scale);
+        return this;
+    }
+
+    public Object3D translate(double x, double y, double z){
+        Matrix translate = MatrixFactory.translationMatrix(x, y, z);
+        this.transform(translate, null, null);
+        return this;
+    }
+
+    public Object3D rotate(double x, double y, double z, double angle, boolean isRadians){
+        Quaternion quat;
+        if(isRadians){
+            quat = QuaternionFactory.fromRadians(x, y, z, angle);
+        } else {
+            quat = QuaternionFactory.fromDegrees(x, y, z, angle);
+        }
+        Matrix rotation = quat.toRotationMatrix();
+        this.transform(null, rotation, null);
+        return this;
     }
 
     public double[] getCenter(){

@@ -1,3 +1,5 @@
+package rendering;
+
 import graphics.Face;
 import graphics.Object3D;
 import graphics.Vertex;
@@ -8,13 +10,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class Renderer extends JPanel {
+public class RenderPanel extends JPanel {
 
 
     private Object3D objectToRender;
 
-    public Renderer(Object3D objectToRender){
+    public RenderPanel(Object3D objectToRender){
         this.objectToRender = objectToRender;
+        super.setBackground(Color.WHITE);
     }
 
     @Override
@@ -48,6 +51,5 @@ public class Renderer extends JPanel {
             g.setColor(Color.BLACK);
             g.drawPolygon(xPoints, yPoints, n);
         }
-
     }
 }
