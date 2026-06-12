@@ -18,7 +18,7 @@ public class Camera {
     private static final Vector WORLD_UP = VectorFactory.direction(0, 1, 0);
 
     public Camera(){
-        this.position = new Point(0, 0, -100);
+        this.position = new Point(500, 500, 400);
         this.orientation = QuaternionFactory.fromDegrees(0, 0, -1, 1);
         this.fov = 90;
     }

@@ -1,7 +1,7 @@
 package rendering;
 
 import graphics.Face;
-import graphics.Object3D;
+import graphics.threeD.Object3D;
 import graphics.Point;
 import graphics.Vertex;
 import math.Vector;
@@ -9,7 +9,10 @@ import math.factories.VectorFactory;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedList;
+import java.util.List;
 
 public class World extends JPanel {
 
@@ -32,13 +35,24 @@ public class World extends JPanel {
         int width = this.getWidth(), height = this.getHeight();
         double aspectRatio = (double) width / height;
 
-        for(Face face : this.object.getFaces()){
+        double camX = this.camera.getPosition().getX();
+        double camY = this.camera.getPosition().getY();
+        double camZ = this.camera.getPosition().getZ();
+
+        List<Face> sorted = new ArrayList<>(this.object.getFaces());
+        sorted.sort(Comparator.comparingDouble((Face face) -> {
+            Point c = face.getCenter();
+            double dx = c.getX() - camX, dy = c.getY() - camY, dz = c.getZ() - camZ;
+            return -(dx * dx + dy * dy + dz * dz); // descending: farthest first
+        }));
+
+        for(Face face : sorted){
             Vector faceNormal = face.getNormal();
             Point faceCenter = face.getCenter();
             Vector toCamera = VectorFactory.direction(
-                this.camera.getPosition().getX() - faceCenter.getX(),
-                this.camera.getPosition().getY() - faceCenter.getY(),
-                this.camera.getPosition().getZ() - faceCenter.getZ()
+                camX - faceCenter.getX(),
+                camY - faceCenter.getY(),
+                camZ - faceCenter.getZ()
             );
             if(faceNormal.dot(toCamera) <= 0) continue;
             LinkedList<double[]> displayCoords = new LinkedList<>();

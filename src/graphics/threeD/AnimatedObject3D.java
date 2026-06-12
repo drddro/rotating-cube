@@ -1,5 +1,6 @@
-package graphics;
+package graphics.threeD;
 
+import graphics.Face;
 import rendering.TransformationAnimation;
 
 import javax.swing.*;

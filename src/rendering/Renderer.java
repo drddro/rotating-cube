@@ -1,6 +1,6 @@
 package rendering;
 
-import graphics.Object3D;
+import graphics.threeD.Object3D;
 
 import javax.swing.*;
 

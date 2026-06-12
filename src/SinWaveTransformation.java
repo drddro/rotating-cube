@@ -1,4 +1,4 @@
-import graphics.Object3D;
+import graphics.threeD.Object3D;
 import rendering.TransformationAnimation;
 
 public class SinWaveTransformation implements TransformationAnimation {

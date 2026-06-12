@@ -1,5 +1,8 @@
-package graphics;
+package graphics.threeD;
 
+import graphics.Face;
+import graphics.Point;
+import graphics.Vertex;
 import math.Matrix;
 import math.Quaternion;
 import math.factories.MatrixFactory;
