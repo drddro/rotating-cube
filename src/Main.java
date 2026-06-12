@@ -1,21 +1,21 @@
-import graphics.Object3D;
+import graphics.AnimatedObject3D;
 import graphics.factories.Object3DFactory;
-import rendering.RenderFrame;
-import rendering.RenderPanel;
+import rendering.Renderer;
 
-import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        Object3D cube = Object3DFactory.getCube().translate(-1.5, -1.5, -1.5).scale(100, 100, 100);
-        RenderPanel panel = new RenderPanel(cube);
-        RenderFrame frame = new RenderFrame(1000, 1000);
-        frame.add(panel);
-        frame.setVisible(true);
+        AnimatedObject3D cube = Object3DFactory.createAnimated(Object3DFactory.getSphere(1.0));
+        cube.translate(0, 0, 5);
+        Renderer renderer = new Renderer();
+        renderer.setWindowSize(1000, 1000);
 
-        panel.startAnimation(
-                new SinWaveTransformation(),
-                60
-        );
+        renderer.setRenderObject3D(cube);
+        cube.startAnimation(new SinWaveTransformation(), 60);
+
+        renderer.init();
+        while(true){
+            renderer.render();
+        }
     }
 }
