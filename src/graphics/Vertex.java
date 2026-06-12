@@ -1,6 +1,7 @@
 package graphics;
 
 import math.Matrix;
+import math.Vector;
 
 public class Vertex {
 
@@ -28,6 +29,17 @@ public class Vertex {
         }else{
             return this.from.equals(other.getTo()) && this.to.equals(other.getFrom());
         }
+    }
+
+    public Vector toVector(){
+        Vector fromV = this.from.toVector();
+        Vector toV = this.to.toVector();
+
+        double[] rawVector = new double[fromV.getLength()];
+        for (int i = 0; i < fromV.getLength(); i++) {
+            rawVector[i] = toV.getValue(i) - fromV.getValue(i);
+        }
+        return new Vector(rawVector);
     }
 
     public void transform(Matrix translation, Matrix rotation, Matrix scale){

@@ -85,5 +85,20 @@ public class Vector {
         return output;
     }
 
+    public Vector negate(){
+        double[] rawVec = new double[this.vectorArr.length];
+        for (int i = 0; i < this.vectorArr.length; i++) {
+            rawVec[i] = -this.vectorArr[i];
+        }
+        return new Vector(rawVec);
+    }
 
+    public Vector subtract(Vector other) {
+        if(this.getLength() != other.getLength()) throw new RuntimeException();
+        double[] rawVec = new double[this.vectorArr.length];
+        for (int i = 0; i < this.vectorArr.length; i++) {
+            rawVec[i] = this.vectorArr[i] - other.vectorArr[i];
+        }
+        return new Vector(rawVec);
+    }
 }

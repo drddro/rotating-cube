@@ -1,5 +1,7 @@
 package rendering;
 
+import graphics.Object3D;
+
 import javax.swing.*;
 
 public class Renderer {
@@ -15,13 +17,20 @@ public class Renderer {
         this.frame.setSize(width, height);
     }
 
-    public void setWorld(World world){
-        this.world = world;
+    public void setRenderObject3D(Object3D object){
+        if(this.world == null) {
+            this.world = new World();
+        }
+        this.world.setObject(object);
     }
 
-    public void setup(){
+    public void init(){
         frame.setVisible(true);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.add(this.world);
+    }
+
+    public void render(){
+        world.repaint();
     }
 }

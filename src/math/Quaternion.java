@@ -56,6 +56,14 @@ public class Quaternion {
         return new Vector(new double[]{x, y, z, w});
     }
 
+    public Quaternion multiply(Quaternion q){
+        double rw = this.w * q.w  -  this.x * q.x  -  this.y * q.y  -  this.z * q.z;
+        double rx = this.w * q.x  +  this.x * q.w  +  this.y * q.z  -  this.z * q.y;
+        double ry = this.w * q.y  -  this.x * q.z  +  this.y * q.w  +  this.z * q.x;
+        double rz = this.w * q.z  +  this.x * q.y  -  this.y * q.x  +  this.z * q.w;
+        return new Quaternion(new Vector(new double[]{rx, ry, rz, rw}));
+    }
+
     public Quaternion getNormal(){
         return new Quaternion(this.toVector().getNormal());
     }

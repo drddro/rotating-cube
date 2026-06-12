@@ -62,7 +62,7 @@ public class Object3D {
                 for(Point p : new Point[]{v.getFrom(), v.getTo()}){
                     if(!seen.containsKey(p)){
                         seen.put(p, Boolean.TRUE);
-                        sx += p.x; sy += p.y; sz += p.z;
+                        sx += p.getX(); sy += p.getY(); sz += p.getZ();
                     }
                 }
             }
@@ -80,4 +80,5 @@ public class Object3D {
             f.print();
         }
     }
+
 }

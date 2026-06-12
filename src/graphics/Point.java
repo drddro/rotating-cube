@@ -6,7 +6,7 @@ import math.factories.VectorFactory;
 
 public class Point {
 
-    double x, y, z;
+    private double x, y, z;
 
     public Point(double x, double y, double z){
         this.x = x;
@@ -23,16 +23,23 @@ public class Point {
         this.z = vector.getValue(2);
     }
 
+    private static final double EPSILON = 1e-9;
+
     @Override
     public boolean equals(Object o){
-        if(!(o instanceof Point)) return false;
-        Point other = (Point) o;
-        return this.x == other.x && this.y == other.y && this.z == other.z;
+        if(!(o instanceof Point other)) return false;
+        return Math.abs(this.x - other.x) < EPSILON
+            && Math.abs(this.y - other.y) < EPSILON
+            && Math.abs(this.z - other.z) < EPSILON;
     }
 
-    public double[] get2DCoordinates(double scale){
-        double zShift = this.z * scale;
-        return new double[]{x + zShift, y + zShift};
+    @Override
+    public int hashCode(){
+        return java.util.Objects.hash(
+            Math.round(this.x / EPSILON),
+            Math.round(this.y / EPSILON),
+            Math.round(this.z / EPSILON)
+        );
     }
 
     public void setPoint(Vector vector){
@@ -42,7 +49,9 @@ public class Point {
         this.z = vector.getValue(2);
     }
 
-    public double getZ(){ return this.z; }
+    public double getX() { return this.x; }
+    public double getY() { return this.y; }
+    public double getZ() { return this.z; }
 
     public Vector toVector(){
         return VectorFactory.position(x, y, z);
