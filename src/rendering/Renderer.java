@@ -11,6 +11,7 @@ public class Renderer {
 
     public Renderer(){
         this.frame = new JFrame("Rotating objects");
+        this.world = new World();
     }
 
     public void setWindowSize(int width, int height){
@@ -18,16 +19,14 @@ public class Renderer {
     }
 
     public void setRenderObject3D(Object3D object){
-        if(this.world == null) {
-            this.world = new World();
-        }
         this.world.setObject(object);
     }
 
     public void init(){
-        frame.setVisible(true);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.add(this.world);
+        frame.setVisible(true);
+        this.world.requestFocusInWindow();
     }
 
     public void render(){

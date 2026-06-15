@@ -9,7 +9,7 @@ import math.factories.VectorFactory;
 
 public class Camera {
 
-    private Point position;
+    private final Point position;
     private Quaternion orientation;
     private int fov;
 
@@ -59,9 +59,7 @@ public class Camera {
 
         Vector clip = projectionMatrix.transform(view);
         double clipW = clip.getValue(3);
-        if(clipW <= 0){
-            throw new RuntimeException("Error in Camera.project(); clipW was <= 0");
-        }
+        if(clipW <= 0) return null;
 
         //NDC = Normalized Device Coordinates
         double xNdc = clip.getValue(0) / clipW;

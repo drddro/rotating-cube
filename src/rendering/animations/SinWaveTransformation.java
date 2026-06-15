@@ -1,5 +1,6 @@
+package rendering.animations;
+
 import graphics.threeD.Object3D;
-import rendering.TransformationAnimation;
 
 public class SinWaveTransformation implements TransformationAnimation {
 

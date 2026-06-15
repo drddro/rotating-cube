@@ -1,7 +1,7 @@
 package graphics.threeD;
 
 import graphics.Face;
-import rendering.TransformationAnimation;
+import rendering.animations.TransformationAnimation;
 
 import javax.swing.*;
 import java.util.List;
@@ -23,7 +23,7 @@ public class AnimatedObject3D extends Object3D{
         this.animation = animation;
     }
 
-    public void startAnimation(TransformationAnimation animation, int fps) {
+    public void startAnimation(int fps) {
         if (animationTimer != null) animationTimer.stop();
         animationTimer = new javax.swing.Timer(1000 / fps, e -> {
             animation.applyTransformation(this);
@@ -33,5 +33,9 @@ public class AnimatedObject3D extends Object3D{
 
     public void stopAnimation() {
         if (animationTimer != null) animationTimer.stop();
+    }
+
+    public boolean isRunning(){
+        return this.animationTimer.isRunning();
     }
 }

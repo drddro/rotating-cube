@@ -1,4 +1,4 @@
-package rendering;
+package rendering.animations;
 
 import graphics.threeD.Object3D;
 
